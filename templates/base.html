@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covid-19 Dashboard Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-virus-covid"></i>
+                <h2>CovidTracking</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="home">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analyses Globales</span>
+                </li>
+                <li data-page="comparison">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Comparaisons</span>
+                </li>
+                <li data-page="predictions">
+                    <i class="fa-solid fa-crystal-ball"></i>
+                    <span>Projections</span>
+                </li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="user-info">
+                    <h4>Admin User</h4>
+                    <p>Epidemiologist</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-title">
+                    <h1 id="page-title">Tableau de Bord Épidémiologique</h1>
+                    <p id="current-date">Mise à jour...</p>
+                </div>
+                <!-- Country Filter (Global) -->
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <select id="country-select">
+                        <option value="Global">Global</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="content-body">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

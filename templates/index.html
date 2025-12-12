@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- SECTION 1: Time Series & Stats -->
+<section id="page-home" class="page-section active">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+        <div class="card kpi-card warning">
+            <div class="icon"><i class="fa-solid fa-virus"></i></div>
+            <div class="info">
+                <h3>Total Cas</h3>
+                <h2 id="total-cases">...</h2>
+            </div>
+        </div>
+        <div class="card kpi-card danger">
+            <div class="icon"><i class="fa-solid fa-skull"></i></div>
+            <div class="info">
+                <h3>Décès</h3>
+                <h2 id="total-deaths">...</h2>
+            </div>
+        </div>
+        <div class="card kpi-card success">
+            <div class="icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div class="info">
+                <h3>Guéris</h3>
+                <h2 id="total-recovered">...</h2>
+            </div>
+        </div>
+        <div class="card kpi-card info">
+            <div class="icon"><i class="fa-solid fa-bed-pulse"></i></div>
+            <div class="info">
+                <h3>Actifs</h3>
+                <h2 id="total-active">...</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chart -->
+    <div class="chart-container card">
+        <div class="card-header">
+            <h3>Évolution Temporelle</h3>
+            <div class="chart-actions">
+                <button class="btn-icon active" onclick="updateChartType('line')"><i
+                        class="fa-solid fa-chart-line"></i></button>
+                <button class="btn-icon" onclick="updateChartType('bar')"><i class="fa-solid fa-chart-bar"></i></button>
+            </div>
+        </div>
+        <canvas id="timeSeriesChart"></canvas>
+    </div>
+</section>
+
+<!-- SECTION 2: Comparisons -->
+<section id="page-comparison" class="page-section">
+    <div class="card full-height">
+        <div class="card-header">
+            <h3>Comparaison Régionale (OMS)</h3>
+        </div>
+        <div class="charts-row">
+            <div class="chart-half">
+                <canvas id="regionBarChart"></canvas>
+            </div>
+            <div class="chart-half">
+                <canvas id="regionPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 3: Projections -->
+<section id="page-predictions" class="page-section">
+    <div class="card">
+        <div class="card-header">
+            <h3>Prévision des Cas (Projection Linéaire)</h3>
+            <p>Projection sur les 7 prochains jours basée sur les 30 derniers jours.</p>
+        </div>
+        <canvas id="predictionChart"></canvas>
+    </div>
+</section>
+
+{% endblock %}
