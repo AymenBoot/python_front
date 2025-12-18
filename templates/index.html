@@ -3,64 +3,94 @@
 {% block content %}
 
 <!-- SECTION 1: Time Series & Stats -->
-<section id="page-home" class="page-section active">
-    <!-- KPI Cards -->
-    <div class="kpi-grid">
-        <div class="card kpi-card warning">
-            <div class="icon"><i class="fa-solid fa-virus"></i></div>
-            <div class="info">
-                <h3>Total Cas</h3>
-                <h2 id="total-cases">...</h2>
+<section id="page-home" class="page-section block">
+
+    <!-- Stats Grid -->
+    <dl class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+
+        <!-- Total Cases -->
+        <div class="relative overflow-hidden rounded-lg bg-white px-4 pt-5 pb-12 shadow sm:px-6 sm:pt-6">
+            <dt>
+                <div class="absolute rounded-md bg-brand-500 p-3">
+                    <i class="fa-solid fa-users text-white"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Total Cases</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-7">
+                <p id="total-cases" class="text-2xl font-semibold text-gray-900">Loading...</p>
+            </dd>
+        </div>
+
+        <!-- Deaths -->
+        <div class="relative overflow-hidden rounded-lg bg-white px-4 pt-5 pb-12 shadow sm:px-6 sm:pt-6">
+            <dt>
+                <div class="absolute rounded-md bg-red-500 p-3">
+                    <i class="fa-solid fa-skull-crossbones text-white"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Fatalities</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-7">
+                <p id="total-deaths" class="text-2xl font-semibold text-gray-900">Loading...</p>
+            </dd>
+        </div>
+
+        <!-- Recovered -->
+        <div class="relative overflow-hidden rounded-lg bg-white px-4 pt-5 pb-12 shadow sm:px-6 sm:pt-6">
+            <dt>
+                <div class="absolute rounded-md bg-green-500 p-3">
+                    <i class="fa-solid fa-check text-white"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Recovered</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-7">
+                <p id="total-recovered" class="text-2xl font-semibold text-gray-900">Loading...</p>
+            </dd>
+        </div>
+
+        <!-- Active -->
+        <div class="relative overflow-hidden rounded-lg bg-white px-4 pt-5 pb-12 shadow sm:px-6 sm:pt-6">
+            <dt>
+                <div class="absolute rounded-md bg-orange-500 p-3">
+                    <i class="fa-solid fa-procedures text-white"></i>
+                </div>
+                <p class="ml-16 truncate text-sm font-medium text-gray-500">Active Cases</p>
+            </dt>
+            <dd class="ml-16 flex items-baseline pb-1 sm:pb-7">
+                <p id="total-active" class="text-2xl font-semibold text-gray-900">Loading...</p>
+            </dd>
+        </div>
+    </dl>
+
+    <!-- Main Chart -->
+    <div class="bg-white rounded-lg shadow sm:p-6 p-4">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-semibold leading-6 text-gray-900">Disease Spread Over Time</h3>
+            <div class="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+                <button onclick="updateChartType('line')"
+                    class="px-3 py-1 rounded-md text-sm font-medium bg-white shadow-sm text-gray-900 hover:text-brand-600 transition-all">Line</button>
+                <button onclick="updateChartType('bar')"
+                    class="px-3 py-1 rounded-md text-sm font-medium text-gray-500 hover:text-brand-600 transition-all">Bar</button>
             </div>
         </div>
-        <div class="card kpi-card danger">
-            <div class="icon"><i class="fa-solid fa-skull"></i></div>
-            <div class="info">
-                <h3>Décès</h3>
-                <h2 id="total-deaths">...</h2>
-            </div>
-        </div>
-        <div class="card kpi-card success">
-            <div class="icon"><i class="fa-solid fa-heart-pulse"></i></div>
-            <div class="info">
-                <h3>Guéris</h3>
-                <h2 id="total-recovered">...</h2>
-            </div>
-        </div>
-        <div class="card kpi-card info">
-            <div class="icon"><i class="fa-solid fa-bed-pulse"></i></div>
-            <div class="info">
-                <h3>Actifs</h3>
-                <h2 id="total-active">...</h2>
-            </div>
+        <div class="relative h-[400px]">
+            <canvas id="timeSeriesChart"></canvas>
         </div>
     </div>
 
-    <!-- Main Chart -->
-    <div class="chart-container card">
-        <div class="card-header">
-            <h3>Évolution Temporelle</h3>
-            <div class="chart-actions">
-                <button class="btn-icon active" onclick="updateChartType('line')"><i
-                        class="fa-solid fa-chart-line"></i></button>
-                <button class="btn-icon" onclick="updateChartType('bar')"><i class="fa-solid fa-chart-bar"></i></button>
-            </div>
-        </div>
-        <canvas id="timeSeriesChart"></canvas>
-    </div>
 </section>
 
 <!-- SECTION 2: Comparisons -->
-<section id="page-comparison" class="page-section">
-    <div class="card full-height">
-        <div class="card-header">
-            <h3>Comparaison Régionale (OMS)</h3>
-        </div>
-        <div class="charts-row">
-            <div class="chart-half">
+<section id="page-comparison" class="page-section hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-base font-semibold leading-6 text-gray-900 mb-4">Regional Distribution (Bar)</h3>
+            <div class="relative h-[400px]">
                 <canvas id="regionBarChart"></canvas>
             </div>
-            <div class="chart-half">
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-base font-semibold leading-6 text-gray-900 mb-4">Regional Distribution (Pie)</h3>
+            <div class="relative h-[400px]">
                 <canvas id="regionPieChart"></canvas>
             </div>
         </div>
@@ -68,13 +98,16 @@
 </section>
 
 <!-- SECTION 3: Projections -->
-<section id="page-predictions" class="page-section">
-    <div class="card">
-        <div class="card-header">
-            <h3>Prévision des Cas (Projection Linéaire)</h3>
-            <p>Projection sur les 7 prochains jours basée sur les 30 derniers jours.</p>
+<section id="page-predictions" class="page-section hidden">
+    <div class="bg-white rounded-lg shadow p-6">
+        <div class="border-b border-gray-200 pb-4 mb-4">
+            <h3 class="text-base font-semibold leading-6 text-gray-900">AI-Powered Forecasting</h3>
+            <p class="mt-1 text-sm text-gray-500">Linear regression model trained on the last 30 days of data to project
+                a 7-day trend.</p>
         </div>
-        <canvas id="predictionChart"></canvas>
+        <div class="relative h-[400px]">
+            <canvas id="predictionChart"></canvas>
+        </div>
     </div>
 </section>
 
